@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>حاسبة العملات</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system;
+}
+
+body {
+  background: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
+
+.app {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.card {
+  background: white;
+  width: 340px;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+
+h1 {
+  font-size: 18px;
+  text-align: center;
+}
+
+.result {
+  font-size: 28px;
+  text-align: center;
+  margin: 10px 0;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #e6f4f1;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button.wide {
+  grid-column: span 2;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <div class="card">
+
+    <h1>حاسبة العملات (أسعار الجمارك)</h1>
+
+    <div class="result" id="result">0.000 KWD</div>
+
+    <input id="amount" placeholder="المبلغ" inputmode="decimal">
+
+    <div class="pad">
+      <button onclick="add('7')">7</button>
+      <button onclick="add('8')">8</button>
+      <button onclick="add('9')">9</button>
+      <button onclick="clearAll()">مسح</button>
+
+      <button onclick="add('4')">4</button>
+      <button onclick="add('5')">5</button>
+      <button onclick="add('6')">6</button>
+      <button onclick="add('.')">.</button>
+
+      <button onclick="add('1')">1</button>
+      <button onclick="add('2')">2</button>
+      <button onclick="add('3')">3</button>
+      <button onclick="back()">⌫</button>
+
+      <button onclick="add('0')" class="wide">0</button>
+      <button onclick="loadRates()">تحديث</button>
+    </div>
+
+    <div class="footer">
+      إعداد أخوكم محمد المسبحي
+    </div>
+
+  </div>
+</div>
+
+<script>
+const amount = document.getElementById("amount");
+const result = document.getElementById("result");
+
+function add(num) {
+  amount.value += num;
+  calculate();
+}
+
+function back() {
+  amount.value = amount.value.slice(0, -1);
+  calculate();
+}
+
+function clearAll() {
+  amount.value = "";
+  result.textContent = "0.000 KWD";
+}
+
+function calculate() {
+  const value = parseFloat(amount.value);
+  if (isNaN(value)) return;
+  const rate = 0.081; // ريال سعودي → دينار كويتي
+  result.textContent = (value * rate).toFixed(3) + " KWD";
+}
+
+function loadRates() {
+  alert("تم التحديث (مثال)");
+}
+</script>
+
+</body>
+</html>
